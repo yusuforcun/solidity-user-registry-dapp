@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registry DApp</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 400px;
+        }
+        h1 {
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-size: 24px;
+            text-align: center;
+        }
+        .subtitle {
+            color: #6c757d;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .status {
+            font-size: 13px;
+            color: #495057;
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            word-break: break-all;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #495057;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #4361ee;
+        }
+        .btn {
+            font-size: 15px;
+            font-weight: bold;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+        .btn-connect { background-color: #2ec4b6; color: white; }
+        .btn-connect:hover { background-color: #259b90; }
+        .btn-submit { background-color: #4361ee; color: white; }
+        .btn-submit:hover { background-color: #304ece; }
+        .btn:disabled { background-color: #6c757d; opacity: 0.6; cursor: not-allowed; }
+        
+        .profile-card {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            display: none;
+        }
+        .profile-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 5px;
+        }
+        .profile-data {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>User Registry DApp</h1>
+    <div class="subtitle">Blockchain Identity Project</div>
+    
+    <div id="walletStatus" class="status">Wallet Not Connected</div>
+    <button id="connectBtn" class="btn btn-connect">Connect Wallet</button>
+    
+    <div id="registryForm" style="display: none; margin-top: 20px;">
+        <div class="form-group">
+            <label for="userName">Name:</label>
+            <input type="text" id="userName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label for="userAge">Age:</label>
+            <input type="number" id="userAge" placeholder="Enter your age">
+        </div>
+        <button id="registerBtn" class="btn btn-submit">Register on Blockchain</button>
+    </div>
+
+    <div id="profileCard" class="profile-card">
+        <h3>Your Blockchain Profile</h3>
+        <div class="profile-data">
+            <strong>Name:</strong> <span id="displayName">-</span><br>
+            <strong>Age:</strong> <span id="displayAge">-</span><br>
+            <strong>Status:</strong> <span id="displayStatus">-</span>
+        </div>
+    </div>
+</div>
+
+<script src="script/app.js"></script>
+</body>
+</html>
